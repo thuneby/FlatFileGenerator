@@ -49,8 +49,17 @@ namespace FlatFileGenerator.FileReader.Business.Mappers.ReceiptDetailMappers
                 .ForMember(dest => dest.SubmissionDate, opt => opt.MapFrom(src => DateTime.Today)) // Fixed by NetsIsParser
                 .ForMember(dest => dest.EmploymentTerminationDate, opt => opt.MapFrom(src => GetTerminationDate(src)))
                 //.ForMember(dest => dest.ContributorreceivablevoucherUid, opt => opt.MapFrom(src => ConversionHelper.RandomString(17)))
+                .ForMember(dest => dest.BatchNumber, opt => opt.MapFrom(src => GetBatchNumber(src)))
+                .ForMember(dest => dest.TransactionNumber, opt => opt.MapFrom(src => ConversionHelper.GetInt(src.SEKV_NR)))
                 , loggerFactory);
             return config;
+        }
+
+        private static string? GetBatchNumber(InfoRecord00 record)
+        {
+            var deliveryNumber = ConversionHelper.GetLong(record.LEV_NR);
+            var sectionNumber = ConversionHelper.GetInt(record.SECT_NR);
+            return $"{deliveryNumber}-{sectionNumber}";
         }
 
         private static decimal? GetEmployerContributionRate(InfoRecord00 record)

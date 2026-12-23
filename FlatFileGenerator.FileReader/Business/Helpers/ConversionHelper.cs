@@ -52,6 +52,22 @@ namespace FlatFileGenerator.FileReader.Business.Helpers
             return input.Value / 100M;
         }
 
+        public static int GetInt(string? input)
+        {
+            if (input == null)
+                return 0;
+            var success = int.TryParse(input, out var result);
+            return success ? result : 0;
+        }
+
+        public static long GetLong(string? input)
+        {
+            if (input == null)
+                return 0;
+            var success = long.TryParse(input, out var result);
+            return success ? result : 0;
+        }
+
         public static DateTime ParseDate(string? dateString)
         {
             return ParseDateNull(dateString) ?? GetMinDateTime();
